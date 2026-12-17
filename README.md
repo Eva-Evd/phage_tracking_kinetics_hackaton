@@ -17,31 +17,6 @@ bonds while it remains on the surface. Particles gain bonds, lose bonds,
 or digest bound LPS; when the bond count reaches zero, the particle
 leaves the surface and its track ends.
 
-The analysis estimates:
-
-  -----------------------------------------------------------------------
-  Output                  Meaning                 Units
-  ----------------------- ----------------------- -----------------------
-  `kon`                   Bond-formation rate per s⁻¹
-                          free binding site at    
-                          the initial LPS         
-                          concentration           
-
-  `koff`                  Bond-release rate per   s⁻¹
-                          bond, excluding         
-                          digestion               
-
-  `kdig`                  LPS-cleavage rate per   s⁻¹
-                          bond                    
-
-  `D_anchor`              Diffusion coefficient   µm²/s
-                          with one bond           
-
-  `bonds`                 Estimated number of     Integer, 1 to N
-                          bonds at each tracked   
-                          position                
-  -----------------------------------------------------------------------
-
 The scripts use the relationship `D(k) = D_anchor / k^0.89` to infer
 bond counts from particle motion. A Viterbi decoder combines the
 motion-based evidence with transition probabilities learned from the
@@ -86,8 +61,8 @@ project/
 │       └── <movie_id>.parquet
 ├── submission_template_data.csv
 ├── submission_template_test.csv
-├── pypiline_data.py
-└── pypiline_test.py
+├── pypeline_data.py
+└── pypeline_test.py
 ```
 
 Each Parquet track file is expected to contain at least:
